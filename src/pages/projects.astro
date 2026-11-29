@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { projects, themes } from '../data/profile';
 
-const groups = [...themes.map((t) => ({ id: t.id as string, label: t.label })), { id: 'tools', label: 'Markets and tools' }]
+const groups = [...themes.map((t) => ({ id: t.id as string, label: t.label, blurb: t.blurb as string | undefined })), { id: 'tools', label: 'Markets and tools', blurb: undefined }]
   .map((g) => ({ ...g, items: projects.filter((p) => p.theme === g.id) }));
 ---
 
@@ -11,9 +11,15 @@ const groups = [...themes.map((t) => ({ id: t.id as string, label: t.label })), 
   <p class="lede">Full list on <a href="https://github.com/Beltran12138">GitHub</a>.</p>
 
   <div class="section">
-    {groups.map(({ label, items }) => items.length > 0 && (
+    {groups.map(({ id, label, blurb, items }) => items.length > 0 && (
       <section class="theme">
-        <header><h2>{label}</h2></header>
+        <header>
+          <h2>{label}</h2>
+          {blurb && <p>{blurb}</p>}
+          {id === 'evidence' && (
+            <p>Several of these ask one question in different domains: are the sources answering the same question? The shared evidence table: <a href="https://github.com/Beltran12138/evidence-deflator/blob/main/docs/failure-families.md">failure families</a>.</p>
+          )}
+        </header>
         <ul class="rows">
           {items.map((p) => (
             <li>

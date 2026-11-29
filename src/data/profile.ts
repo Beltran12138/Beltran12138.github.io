@@ -155,7 +155,7 @@ export type Theme = 'evidence' | 'representation' | 'language' | 'institutions';
 
 /** 首页四个主题。文章（frontmatter 的 theme）和项目都挂在这套主题下。 */
 export const themes: { id: Theme; label: string; blurb: string }[] = [
-  { id: 'evidence', label: 'Evidence before trust', blurb: 'Trading records, judge scores, pricing engines: telling a real check from a silent no-op.' },
+  { id: 'evidence', label: 'Evidence before trust', blurb: 'Trading records, judge scores, pricing engines, serving paths: telling a real check from a silent no-op.' },
   { id: 'representation', label: 'How models represent the world', blurb: 'Tokens, interfaces and objectives, and what each of them cannot hold.' },
   { id: 'language', label: 'Language and old texts', blurb: 'Classical Chinese, vintage language models, and what a training cutoff really cuts.' },
   { id: 'institutions', label: 'AI, history, institutions', blurb: 'What earlier infrastructure changes say about this one.' },
@@ -172,9 +172,9 @@ export const projects: Project[] = [
   { name: 'assay', url: 'https://github.com/Beltran12138/assay', theme: 'evidence', summary: 'Check the judge before you trust the score: an evaluation harness for knowledge-answering support agents.' },
   { name: 'ql-invariants', url: 'https://github.com/Beltran12138/ql-invariants', theme: 'evidence', summary: 'Model-free no-arbitrage invariant scans for QuantLib pricing engines.' },
   { name: 'warrant', url: 'https://github.com/Beltran12138/warrant', theme: 'evidence', summary: 'Suitability as an on-chain object, not a prompt: revocable warrants for AI-agent trading.' },
+  { name: 'agent-tool-interop', url: 'https://github.com/Beltran12138/agent-tool-interop', theme: 'evidence', summary: 'Which coding-agent CLIs a third-party backend can actually drive, and whether a measured behaviour belongs to the model or to the path that served it.' },
   { name: 'ming-vintage-llm', url: 'https://github.com/Beltran12138/ming-vintage-llm', theme: 'language', summary: 'Same-corpus vintage-LLM experiment in pre-1424 Classical Chinese, with a contamination audit.' },
   { name: 'cbdb-letter-recipient-linker', url: 'https://github.com/Beltran12138/cbdb-letter-recipient-linker', theme: 'language', summary: 'Link CBDB letter titles to recipient person IDs, with pre-registered evaluations.' },
-  { name: 'agent-tool-interop', url: 'https://github.com/Beltran12138/agent-tool-interop', theme: 'tools', summary: 'Which coding-agent CLIs expose a tool schema a third-party backend can actually drive.' },
   { name: 'prophetmap', url: 'https://github.com/Beltran12138/prophetmap', theme: 'tools', summary: 'AI industry-chain transmission map for US equities.' },
   { name: 'gpu-fairprice', url: 'https://github.com/Beltran12138/gpu-fairprice', theme: 'tools', summary: 'Machine-level fair value curves for heterogeneous GPU rental listings.' },
   { name: 'Web3Watch-HK', url: 'https://github.com/Beltran12138/Web3Watch-HK', theme: 'tools', summary: "Tracker for Hong Kong's virtual-asset regulatory and market developments." },
