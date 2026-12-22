@@ -51,13 +51,12 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push('');
 
   if (entries.length > 0) {
-    for (const [label, featured] of [['Essays', true], ['Archive (not rechecked, or awaiting a rewrite after corrections)', false]] as const) {
-      lines.push(`## ${label}`);
-      for (const entry of entries.filter((e) => e.data.featured === featured)) {
-        lines.push(`- [${entry.data.title}](${base}/writing/${entry.id}): ${entry.data.summary}`);
-      }
-      lines.push('');
+    lines.push('## Essays, newest first');
+    for (const entry of entries) {
+      const note = entry.data.needsRewrite ? ' [Awaiting revision]' : '';
+      lines.push(`- [${entry.data.title}](${base}/writing/${entry.id})${note}: ${entry.data.summary}`);
     }
+    lines.push('');
   }
 
   for (const group of [...themes.map((t) => ({ id: t.id as string, label: t.label })), { id: 'tools', label: 'Markets and tools' }]) {

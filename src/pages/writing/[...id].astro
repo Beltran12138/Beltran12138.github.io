@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Recall from '../../components/Recall.astro';
 import State from '../../components/State.astro';
 import PostRow from '../../components/PostRow.astro';
 import { getCollection, render } from 'astro:content';
@@ -58,9 +59,10 @@ const fmt = (d: Date) =>
   alternates={sibling ? [{ lang: sibling.data.lang, href: `/writing/${sibling.id}` }] : []}
 >
   <header class="post-head">
+    <a class="kicker" href="/writing">Writing</a>
     <h1>{d.title}</h1>
     <State data={d} />
-    {d.checked && !d.featured && (
+    {d.needsRewrite && (
       <p class="notice ui">The corrections below weaken the main argument. This essay is archived until it is rewritten.</p>
     )}
     {sibling && <p class="ui"><a href={`/writing/${sibling.id}`}>{zh ? 'English version' : '中文版'}</a></p>}
@@ -82,8 +84,10 @@ const fmt = (d: Date) =>
     )}
   </header>
 
+  {d.cover && <img class="panorama" src={d.cover.src} alt={d.cover.alt} width="1400" height="1027" />}
   <div class="post">
     <div class="body">
+      {d.recall && <Recall groups={d.recall} />}
       <article>
         <Content />
       </article>
@@ -97,9 +101,9 @@ const fmt = (d: Date) =>
     </div>
     <aside>
       {toc.length > 2 && (
-        <nav class="toc ui" aria-label="Sections">
+        <details class="contents"><summary>In this essay</summary><nav class="toc ui" aria-label="Sections">
           <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-        </nav>
+        </nav></details>
       )}
     </aside>
   </div>

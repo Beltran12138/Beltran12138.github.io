@@ -166,7 +166,8 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     <a class="skip" href="#main">Skip to content</a>
     <div class="wrap">
       <header class="site-head">
-        <a class="brand" href="/">{person.name}</a>
+        <a class="brand" href="/">Bernard Zhao</a>
+        <span class="byline">Independent research<br/>{person.location}</span>
         <nav>
           {nav.map((item) => (
             <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
@@ -185,6 +186,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 
       <footer class="site-foot">
         <span>{person.location}</span>
+        <a href="/rss.xml">RSS</a>
         <a href={`mailto:${person.email}`}>Email</a>
         <a href={person.links.github} rel="me">GitHub</a>
         <a href={person.links.huggingface} rel="me">Hugging Face</a>

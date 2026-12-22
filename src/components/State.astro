@@ -11,5 +11,5 @@ const date = data.pubDate.toLocaleDateString('en-GB', { year: 'numeric', month: 
     ? <span class="checked">Rechecked</span>
     : <span>Not rechecked</span>}
   {n > 0 && <span class="fixed">{n} {n === 1 ? 'correction' : 'corrections'}</span>}
-  {data.checked && !data.featured && <span>Awaiting a rewrite</span>}
+  {data.needsRewrite && <span>Awaiting a rewrite</span>}
 </span>

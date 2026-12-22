@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { groups: NonNullable<CollectionEntry<'writing'>['data']['recall']> }
+const { groups } = Astro.props;
+---
+<section id="recall" class="ui" aria-label="Qing template recall" hidden data-groups={JSON.stringify(groups)}>
+  <header>
+    <strong>Qing template recall</strong>
+    <select aria-label="Training run">
+      <option value="original">Original run</option>
+      <option value="retrained">Retrained model</option>
+    </select>
+  </header>
+  <output></output>
+  <div class="marks" aria-hidden="true"></div>
+  <div class="pick" role="group" aria-label="Prompt group">
+    {groups.map(g => <button type="button">{g.label}</button>)}
+  </div>
+  <p>Each mark is one completion. Orange squares indicate a repeated name or phrase, gray dots a miss. Grouped by outcome.</p>
+</section>
+<script>
+  const panel = document.querySelector<HTMLElement>('#recall');
+  const figure = document.querySelector('article img[src$="/ming-vintage-recall.png"]');
+  if (panel && figure) {
+    const data = JSON.parse(panel.dataset.groups!);
+    const run = panel.querySelector('select')!;
+    const buttons = [...panel.querySelectorAll('button')];
+    let group = 0;
+    function draw() {
+      const { total, label } = data[group];
+      const hits = data[group][run.value];
+      panel!.querySelector('output')!.textContent = label + ' · ' + hits + ' / ' + total + ' (' + (100*hits/total).toFixed(1) + '%)';
+      const dots = Array.from({length: total}, (_, i) => document.createElement(i < hits ? 'b' : 'i'));
+      panel!.querySelector('.marks')!.replaceChildren(...dots);
+      buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i === group)));
+    }
+    run.onchange = draw;
+    buttons.forEach((b,i) => b.onclick = () => { group = i; draw(); });
+    draw();
+    const container = figure.closest('p') ?? figure;
+    const comparison = document.createElement('details');
+    comparison.className = 'comparison ui';
+    const label = document.createElement('summary');
+    label.textContent = 'Compare both runs side by side';
+    container.before(panel, comparison);
+    comparison.append(label, container);
+    let expanded = false;
+    window.addEventListener('beforeprint', () => {
+      expanded = comparison.open;
+      comparison.open = true;
+    });
+    window.addEventListener('afterprint', () => { comparison.open = expanded; });
+    panel.hidden = false;
+  }
+</script>
+<style>
+  #recall { background:#192038; color:#f5f5ff; padding:clamp(1rem,4vw,2rem); border-radius:16px; margin:2rem 0; }
+  header,.pick {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  header {justify-content:space-between;font-size:1.25rem}
+  select,button {font:1rem var(--sans);padding:.45rem .65rem;cursor:pointer;color:#f5f5ff;border:1px solid #858aa3;border-radius:7px;background:#192038}
+  button[aria-pressed=true]{color:#192038;background:#f5f5ff}
+  output{display:block;font-size:clamp(1.15rem,4vw,1.7rem);margin:1rem 0}
+  .marks{display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(10,1fr);gap:0 2%;aspect-ratio:2;align-items:center;margin-bottom:1rem}
+  .marks :global(i),.marks :global(b){background:#8893b6;border-radius:100%;width:78%;aspect-ratio:1}
+  .marks :global(b){background:#ffab68;border-radius:2px}
+  #recall p{color:#c6cde6;font:1rem/1.5 var(--sans);margin:1rem 0 0}
+  @media print {#recall{display:none}}
+</style>

@@ -1,9 +1,3 @@
-/*
-  校样（proof）。颜色只用来表意：
-    --check 蓝 = 对过一手来源；--fix 红 = 更正过；灰 = 没核。
-  除此之外不上色。不用 CSS 框架，字体自托管（OFL，见 public/fonts）。
-*/
-
 @font-face {
   font-family: 'Literata';
   src: url('/fonts/literata-latin-opsz-normal.woff2') format('woff2');
@@ -29,26 +23,27 @@
 
 :root {
   color-scheme: light;
-  --bg: #f3f6f7;
+  --bg: #f9f8f3;
   --sheet: #ffffff;
-  --fg: #12222d;
-  --fg-muted: #556873;
-  --rule: #d3dde1;
+  --fg: #192f32;
+  --fg-muted: #506363;
+  --rule: #c9ceca;
   --check: #16708f;
   --check-wash: #cfeaf3;
   --fix: #bd2c1c;
   --fix-wash: #fbe4df;
   --serif: 'Literata', Georgia, 'Songti SC', 'SimSun', serif;
   --sans: 'Familjen Grotesk', ui-sans-serif, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --accent: light-dark(#a33a20, #ffa28a);
   --gutter: clamp(1.15rem, 4vw, 3rem);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0f1a21;
-    --sheet: #16242d;
-    --fg: #e4ecef;
+    --bg: #142421;
+    --sheet: #1f3331;
+    --fg: #f6f5f1;
     --fg-muted: #9aafba;
     --rule: #2a3b46;
     --check: #8fd3ea;
@@ -60,9 +55,9 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0f1a21;
-  --sheet: #16242d;
-  --fg: #e4ecef;
+  --bg: #142421;
+  --sheet: #1f3331;
+  --fg: #f6f5f1;
   --fg-muted: #9aafba;
   --rule: #2a3b46;
   --check: #8fd3ea;
@@ -110,7 +105,7 @@ body {
 }
 
 .wrap {
-  max-width: 72rem;
+  max-width: 78.5rem;
   margin: 0 auto;
   padding-inline: var(--gutter);
 }
@@ -194,7 +189,8 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1.6rem;
-  padding-block: 1.6rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--fg);
   font-family: var(--sans);
   font-size: 1rem;
 }
@@ -204,12 +200,12 @@ h3 {
 }
 
 .site-head .brand {
-  font-weight: 700;
-  font-size: 1.1rem;
-  margin-right: auto;
+  font: 540 2.18rem/1.2 var(--serif);
+  letter-spacing: -0.055em;
 }
 
 .site-head nav {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 1.3rem;
@@ -313,25 +309,6 @@ ins.fix {
 }
 
 /* ---------- 首页 ---------- */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: end;
-  padding-bottom: clamp(3rem, 8vw, 6rem);
-}
-
-.hero h1 {
-  font-size: clamp(2.8rem, 6.6vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-.hero p {
-  max-width: 44ch;
-  margin: 1.6rem 0 0;
-}
 
 .slip {
   background: var(--sheet);
@@ -520,24 +497,6 @@ ins.fix {
   padding: 0.8rem 1.1rem;
   background: var(--fix-wash);
   max-width: 42rem;
-}
-
-.post {
-  display: grid;
-  grid-template-columns: minmax(0, 42rem) minmax(0, 15rem);
-  justify-content: space-between;
-  gap: 3rem;
-  margin-top: 2.5rem;
-}
-
-.post > aside {
-  grid-column: 2;
-}
-
-.post > .body {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
 }
 
 .toc {
@@ -736,7 +695,6 @@ dialog.zoom p {
 /* ---------- 窄屏 ---------- */
 
 @media (max-width: 56rem) {
-  .hero,
   .theme,
   .role {
     grid-template-columns: minmax(0, 1fr);
@@ -746,13 +704,7 @@ dialog.zoom p {
     position: static;
   }
 
-  .post {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .post > aside {
-    display: none;
-  }
 }
 
 @media (max-width: 32rem) {
@@ -802,4 +754,86 @@ dialog.zoom p {
     grid-template-columns: 8rem 1fr;
     padding-block: 0.7rem;
   }
+}
+
+/* Publication layout */
+.byline { color:var(--fg-muted);font-size:.9rem;line-height:1.15;border-left:1px solid var(--rule);padding-left:1.25rem }
+.site-head a:hover,.lead a:hover,.tiles a:hover,.work a:hover,.records a:hover { color:var(--accent) }
+h1,.cap h2,.tiles h3,article h2 {font-family:var(--serif);font-weight:480;letter-spacing:-.045em}
+.lead,.tiles,.work {display:grid;align-items:center;margin-bottom:3.5rem}
+.lead {grid-template-columns:44% 51%;gap:5%}
+.lead h1 {font-size:clamp(2.25rem,4.25vw,3.8rem);line-height:1.12}
+.lead a,.tiles a,.work a,.records a,.cap a,.kicker {text-decoration:none}
+.kicker {display:block;color:var(--accent);font:600 .875rem/1.45 var(--sans);letter-spacing:.09em;text-transform:uppercase;margin:0 0 1.3rem}
+.deck {font:1.125rem/1.65 var(--serif);color:var(--fg-muted);margin:1.4rem 0 0}
+.read {display:inline-block;font:550 1.125rem/1.5 var(--sans);margin-top:1.65rem;color:var(--accent);border-bottom:1px solid;padding-bottom:.2rem}
+.tiles img,.cover img,.panorama {display:block;width:100%;height:auto;object-fit:cover}
+.cover img {aspect-ratio:1.29}
+.cover,.tiles a>div {overflow:hidden}
+@media(prefers-reduced-motion:no-preference) {
+  .cover img,.tiles img {transition:transform .35s}
+  .cover:hover img,.tiles a:hover img {transform:scale(1.025)}
+}
+.cap {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:1.55rem 0 1.75rem;gap:1rem}
+.cap h2 {font-size:2rem}
+.cap a {color:var(--accent);font:1rem var(--sans);white-space:nowrap}
+.tiles,.work {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.875rem;align-items:start}
+.tiles img {aspect-ratio:2}
+.tiles small {display:block;margin:.95rem 0 .4rem;color:var(--accent);font:1rem var(--sans)}
+.tiles h3 {font-size:1.5rem;letter-spacing:-.03em;line-height:1.28}
+.work p {margin:.65rem 0 0;color:var(--fg-muted);font:1.125rem/1.5 var(--sans)}
+.work h3 {font-size:1.375rem}
+.records {list-style:none;margin:0 0 3.2rem;padding:0;font-family:var(--sans)}
+.records a {display:grid;grid-template-columns:8rem 1fr 8rem 1.5rem;align-items:baseline;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--rule);font-size:1.3rem;line-height:1.28;font-weight:550}
+.records time,.subject {color:var(--fg-muted);font-size:.98rem;font-weight:400}
+.records small {color:var(--fix);font-size:.9rem;font-weight:400;display:inline-block;margin-left:.6em}
+.records span:last-child {color:var(--accent)}
+.tools {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;font:1rem var(--sans);margin:2rem 0 1rem}
+.tools button {border-radius:2rem;padding:.55rem .85rem}
+.tools button[aria-pressed=true] {color:var(--bg);background:var(--fg)}
+.tools input {margin-left:auto;padding:.7rem 1rem;border-radius:5px;border:1px solid var(--rule);background:var(--sheet);color:inherit;font:inherit}
+.post-head {text-align:center;max-width:57rem;margin:auto}
+.post-head h1 {font-size:clamp(2.3rem,5vw,4.15rem);line-height:1.12}
+.post-head .state {justify-content:center}
+.post-head :is(.claim,.notice,details) {text-align:left;margin-inline:auto}
+.panorama {max-width:57rem;aspect-ratio:1.83;object-position:center 32%;margin:2.5rem auto}
+.post {display:flex;flex-direction:column-reverse;max-width:44.4rem;margin:2.2rem auto 0;gap:.5rem}
+.post .body {min-width:0}
+.contents {font:1rem var(--sans);color:var(--fg-muted)}
+.contents summary,.comparison summary {cursor:pointer}
+.comparison {color:var(--check);margin-top:-.8rem}
+@media print{.comparison summary{display:none}}
+.contents .toc {margin:1rem 0}
+article {font-size:1.18rem;line-height:1.8}
+article>p:first-child:first-letter {float:left;color:var(--accent);font:500 3.7em/1 var(--serif);margin-right:.5rem}
+article h2 {line-height:1.25}
+article p>em:only-child {display:block;font:1.05rem/1.5 var(--sans);color:var(--fg-muted)}
+@media(max-width:60rem){
+  .byline {display:none}
+  .lead {grid-template-columns:48% 48%;gap:4%}
+  .deck {font-size:1rem}
+  .tools input {margin:0}
+}
+@media(max-width:47rem){
+  .site-head {gap:.8rem;padding-block:1.3rem}
+  .site-head .brand {font-size:1.8rem}
+  .site-head nav {order:3;justify-content:space-between;width:100%;gap:.35rem}
+  .theme-btn {margin-left:auto}
+  .lead {display:flex;flex-direction:column-reverse;align-items:stretch;gap:1.8rem;margin-bottom:2.4rem}
+  .lead h1 {font-size:clamp(2rem,9vw,2.75rem);text-wrap:pretty}
+  .kicker {font-size:.78rem;margin-bottom:.8rem}
+  .deck,.read {margin-top:1rem}
+  .cover img,.panorama {aspect-ratio:1.64;object-position:center 35%}
+  .panorama {margin:1.55rem 0}
+  .cap h2 {font-size:1.45rem}
+  .cap a {font-size:.9rem}
+  .tiles,.work {grid-template-columns:1fr;gap:1.6rem;margin-bottom:2.5rem}
+  .tiles img {aspect-ratio:2.7}
+  .records a {grid-template-columns:1fr auto;gap:.4rem;padding:1rem 0}
+  .records span:nth-child(2) {grid-column:1/-1;grid-row:2}
+  .subject {grid-row:1;grid-column:2}
+  .records span:last-child {display:none}
+  .tools input {width:100%}
+  article {font-size:1.06rem}
+  .post {margin-top:1.5rem}
 }

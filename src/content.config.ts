@@ -21,6 +21,15 @@ const writing = defineCollection({
     draft: z.boolean().default(false),
     // 首页按主题策展，featured 才上首页；其余进 /writing 的 archive。
     theme: z.enum(['evidence', 'representation', 'language', 'institutions']).optional(),
+    needsRewrite: z.boolean().default(false),
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    deck: z.string().optional(),
+    recall: z.array(z.object({
+      label: z.string(),
+      total: z.number().int().positive(),
+      original: z.number().int().nonnegative(),
+      retrained: z.number().int().nonnegative(),
+    }).refine(r => Math.max(r.original, r.retrained) <= r.total)).min(1).optional(),
     featured: z.boolean().default(false),
     // 可证伪标签。checked = 最后一次对着一手来源核对的日期；没核过就不写，不许默认填。
     confidence: z.string().optional(),

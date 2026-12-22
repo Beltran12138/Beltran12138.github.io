@@ -1,81 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostRow from '../components/PostRow.astro';
-import { person, themes, projects } from '../data/profile';
+import Records from '../components/Records.astro';
+import { projects } from '../data/profile';
+import { byDate, dateLabel, topic } from '../data/editorial';
 import { getCollection } from 'astro:content';
 
-const entries = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-const sections = themes.map((t) => ({
-  ...t,
-  // 有精选就只列精选，没有精选的主题列全部
-  posts: ((all) => (all.some((e) => e.data.featured) ? all.filter((e) => e.data.featured) : all))(
-    entries.filter((e) => e.data.theme === t.id)
-  ),
-  work: projects.filter((p) => p.theme === t.id),
-}));
-
-// 首屏展示一条真实更正：取精选文章里第一条带原句和新句的。
-const specimen = entries
-  .filter((e) => e.data.featured)
-  .flatMap((e) => e.data.corrections.filter((c) => c.was && c.now).map((c) => ({ e, c })))[0];
+const entries = (await getCollection('writing', ({ data }) => !data.draft)).sort(byDate);
+const [latest, ...rest] = entries;
+const featured = rest.filter(e => e.data.featured && !e.data.needsRewrite);
+const picks = [...new Set([...featured, ...rest.filter(e => !e.data.needsRewrite)])].slice(0, 3);
+const selected = ['evidence-deflator', 'assay', 'ming-vintage-llm'];
+const specimen = entries.flatMap(e => e.data.corrections.filter(c => c.was && c.now).map(c => ({ e, c })))[0];
 const total = entries.reduce((n, e) => n + e.data.corrections.length, 0);
 ---
-
 <Base>
-  <div class="hero">
-    <div>
-      <h1>{person.tagline}</h1>
-      <p>
-        Mine included. I build evidence gates for trading agents and evaluation harnesses, and write
-        about what language models can and cannot represent. Product and research at HighBlock, Hong Kong.
-      </p>
-    </div>
-    {specimen && (
+  {latest && (
+    <section class="lead">
+      <div>
+        <p class="kicker">Latest essay &nbsp; / &nbsp; {dateLabel(latest.data.pubDate)}</p>
+        <h1><a href={`/writing/${latest.id}`}>{latest.data.title}</a></h1>
+        <p class="deck">{latest.data.deck || latest.data.summary}</p>
+        <a class="read" href={`/writing/${latest.id}`}>Read the essay &nbsp; →</a>
+      </div>
+      <a class="cover" href={`/writing/${latest.id}`} tabindex="-1" aria-label={latest.data.title}>
+        <img src={latest.data.cover?.src ?? '/covers/completion.svg'} alt={latest.data.cover?.alt ?? ''} fetchpriority="high" />
+      </a>
+    </section>
+  )}
+  <div class="cap"><h2>Selected essays</h2><a href="/writing">All writing →</a></div>
+  <section class="tiles">
+    {picks.map((entry, i) => (
+      <a href={`/writing/${entry.id}`}>
+        <div><img src={entry.data.cover?.src ?? `/covers/plate${(i+1)%3}.svg`} alt="" /></div>
+        <small>{topic(entry)}</small><h3>{entry.data.title}</h3>
+      </a>
+    ))}
+  </section>
+  <div class="cap"><h2>Research &amp; projects</h2><a href="/projects">All projects →</a></div>
+  <section class="work">
+    {projects.filter(p => selected.includes(p.name)).map(p => (
+      <a href={p.url}><h3>{p.name} ↗</h3><p>{p.summary}</p></a>
+    ))}
+  </section>
+  <div class="cap"><h2>Recent writing</h2><a href="/writing">All writing →</a></div>
+  <Records entries={rest.slice(0, 4)} />
+  {specimen && (
+    <section>
+      <div class="cap"><h2>From the correction log</h2><a href="/corrections">All corrections →</a></div>
       <figure class="slip">
-        <blockquote>
-          <del>{specimen.c.was}</del>
-          <ins><span>{specimen.c.now}</span></ins>
-        </blockquote>
+        <blockquote><del>{specimen.c.was}</del><ins><span>{specimen.c.now}</span></ins></blockquote>
         <figcaption class="ui">
           From <a href={`/writing/${specimen.e.id}`}>{specimen.e.data.title}</a>,
           one of <a href="/corrections">{total} corrections</a> so far.
         </figcaption>
       </figure>
-    )}
-  </div>
-
-  {sections.map((s) => (
-    <section class="theme">
-      <header>
-        <h2>{s.label}</h2>
-        <p>{s.blurb}</p>
-      </header>
-      <div>
-        {s.posts.length > 0 && (
-          <ul class="rows">{s.posts.map((e) => <li><PostRow entry={e} /></li>)}</ul>
-        )}
-        {s.work.length > 0 && (
-          <>
-            {s.posts.length > 0 && <p class="code-label ui">Code</p>}
-            <ul class="rows">
-              {s.work.map((p) => (
-                <li>
-                  <a class="row code" href={p.url}>
-                    <span>
-                      <span class="title">{p.name}</span>
-                      <span class="desc">{p.summary}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
     </section>
-  ))}
-
-  <p class="ui"><a href="/writing">All writing</a>, including the archive</p>
+  )}
 </Base>

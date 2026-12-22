@@ -7,6 +7,7 @@ theme: representation
 updatedDate: 2026-11-22
 confidence: 'Low to medium. The fine-tuning result below cuts against the strong form of the claim.'
 falsifier: 'A single interface whose blind spot shrinks steadily with scale and shows no ceiling.'
+needsRewrite: true
 checked: 2026-11-22
 checkedScope: 'CLIP and LABCLIP numbers against arXiv 2502.03566v3; V-JEPA against 2605.30542; data scaling against the abstract of 2507.07102.'
 corrections:

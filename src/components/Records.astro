@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, topic } from '../data/editorial';
+interface Props { entries: CollectionEntry<'writing'>[] }
+const { entries } = Astro.props;
+---
+<ul class="records">
+  {entries.map(entry => (
+    <li data-subject={topic(entry)} data-search={[entry.data.title, entry.data.summary, ...entry.data.tags].join(' ').toLowerCase()}>
+      <a href={`/writing/${entry.id}`}>
+        <time datetime={entry.data.pubDate.toISOString()}>{dateLabel(entry.data.pubDate)}</time>
+        <span>{entry.data.title}
+          {entry.data.needsRewrite && <small>Awaiting revision</small>}
+          {entry.data.corrections.length > 0 && <small>{entry.data.corrections.length} corrections</small>}
+        </span>
+        <span class="subject">{topic(entry)}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -7,6 +7,7 @@ theme: institutions
 updatedDate: 2026-11-22
 confidence: 'High on the within-model token effect. Medium to low on extending it to finance and generations of models.'
 falsifier: 'Any of the three signals in section V running the other way.'
+needsRewrite: true
 checked: 2026-11-22
 checkedScope: 'Haslett 2025 against the published PDF. CIPS total against FXC Intelligence. SWIFT, mBridge and typewriter passages not rechecked.'
 corrections:

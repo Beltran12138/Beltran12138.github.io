@@ -1,26 +1,46 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostRow from '../../components/PostRow.astro';
+import Records from '../../components/Records.astro';
+import { byDate, topic } from '../../data/editorial';
 import { getCollection } from 'astro:content';
 
-const entries = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-const groups = [
-  { label: 'Essays', note: 'Rechecked since publication. Each page states what was and was not covered.', items: entries.filter((e) => e.data.featured) },
-  { label: 'Archive', note: 'Earlier essays. Those marked with corrections were rechecked and await a rewrite; the rest are as published and not rechecked.', items: entries.filter((e) => !e.data.featured) },
-];
+const entries = (await getCollection('writing', ({ data }) => !data.draft)).sort(byDate);
+const subjects = [...new Set(entries.map(topic))];
 ---
-
-<Base title="Writing" description="Essays on how language models represent the world, and on when a number deserves trust.">
+<Base title="Writing" description="Essays and experiments on language models, evidence, mathematics and history.">
   <h1>Writing</h1>
-  <p class="lede">Most of these began as Chinese essays and were rewritten in English.</p>
-
-  {groups.map((g) => (
-    <section class="section">
-      <h2>{g.label}</h2>
-      <p class="muted">{g.note}</p>
-      <ul class="rows">{g.items.map((entry) => <li><PostRow entry={entry} /></li>)}</ul>
-    </section>
-  ))}
+  <div id="tools" hidden>
+    <div class="tools" role="group" aria-label="Filter by topic">
+      {['All', ...subjects].map(t => <button aria-pressed={t === 'All'}>{t}</button>)}
+      <input type="search" placeholder="Search essays" aria-label="Search essays" />
+    </div>
+    <p class="ui muted" id="count" role="status"></p>
+  </div>
+  <Records entries={entries} />
+  <script>
+    const tools = document.querySelector<HTMLElement>('#tools')!;
+    const input = tools.querySelector('input')!;
+    const rows = [...document.querySelectorAll<HTMLElement>('.records li')];
+    const buttons = [...tools.querySelectorAll('button')];
+    let topic = 'All';
+    function update() {
+      const text = input.value.trim().toLowerCase();
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = (topic !== 'All' && row.dataset.subject !== topic) || !row.dataset.search?.includes(text);
+        if (!row.hidden) count++;
+      }
+      tools.querySelector('#count')!.textContent = count
+        ? count + (count === 1 ? ' essay' : ' essays')
+        : 'No essays found. Try a different word or topic.';
+    }
+    for (const button of buttons) button.onclick = () => {
+      topic = button.textContent!.trim();
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      update();
+    };
+    input.oninput = update;
+    tools.hidden = false;
+    update();
+  </script>
 </Base>
