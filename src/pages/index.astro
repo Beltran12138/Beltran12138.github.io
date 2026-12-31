@@ -6,7 +6,11 @@ import { byDate, dateLabel, topic } from '../data/editorial';
 import { getCollection } from 'astro:content';
 
 const entries = (await getCollection('writing', ({ data }) => !data.draft)).sort(byDate);
-const [latest, ...rest] = entries;
+// Feature one edition of each essay. Keep both languages in the archive.
+const [latest, ...rest] = entries.filter(e => e.data.lang === 'en' ||
+  !entries.some(other => other.id === e.data.translationOf && other.data.lang === 'en'));
+const translated = entries.find(e => e.id === latest?.data.translationOf);
+const letter = latest?.data.theme === 'letters';
 const featured = rest.filter(e => e.data.featured && !e.data.needsRewrite);
 const picks = [...new Set([...featured, ...rest.filter(e => !e.data.needsRewrite)])].slice(0, 3);
 const selected = ['evidence-deflator', 'assay', 'ming-vintage-llm'];
@@ -17,10 +21,11 @@ const total = entries.reduce((n, e) => n + e.data.corrections.length, 0);
   {latest && (
     <section class="lead">
       <div>
-        <p class="kicker">Latest essay &nbsp; / &nbsp; {dateLabel(latest.data.pubDate)}</p>
+        <p class="kicker">{letter ? <a href="/letters">Letters to My Future Self</a> : 'Latest essay'} &nbsp; / &nbsp; {dateLabel(latest.data.pubDate)}</p>
         <h1><a href={`/writing/${latest.id}`}>{latest.data.title}</a></h1>
         <p class="deck">{latest.data.deck || latest.data.summary}</p>
-        <a class="read" href={`/writing/${latest.id}`}>Read the essay &nbsp; →</a>
+        <a class="read" href={`/writing/${latest.id}`}>{letter ? 'Read the letter' : 'Read the essay'} &nbsp; →</a>
+        {translated && <a class="read" style="margin-inline-start:1.5rem" href={`/writing/${translated.id}`} lang="zh-Hans">中文版</a>}
       </div>
       <a class="cover" href={`/writing/${latest.id}`} tabindex="-1" aria-label={latest.data.title}>
         <img src={latest.data.cover?.src ?? '/covers/completion.svg'} alt={latest.data.cover?.alt ?? ''} fetchpriority="high" />

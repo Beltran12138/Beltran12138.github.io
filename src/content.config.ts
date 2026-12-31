@@ -20,7 +20,7 @@ const writing = defineCollection({
     // draft: true 的文章不会进构建产物，可以安全地留在仓库里慢慢写。
     draft: z.boolean().default(false),
     // 首页按主题策展，featured 才上首页；其余进 /writing 的 archive。
-    theme: z.enum(['evidence', 'representation', 'language', 'institutions']).optional(),
+    theme: z.enum(['evidence', 'representation', 'language', 'institutions', 'letters']).optional(),
     needsRewrite: z.boolean().default(false),
     cover: z.object({ src: z.string(), alt: z.string() }).optional(),
     deck: z.string().optional(),

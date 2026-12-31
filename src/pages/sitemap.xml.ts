@@ -30,6 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: Entry[] = [
     { loc: `${base}/`, lastmod: iso(newest), priority: '1.0' },
     { loc: `${base}/writing`, lastmod: iso(newest), priority: '0.9' },
+    { loc: `${base}/letters`, lastmod: iso(newest), priority: '0.7' },
     { loc: `${base}/projects`, lastmod: iso(newest), priority: '0.7' },
     { loc: `${base}/corrections`, lastmod: iso(newest), priority: '0.6' },
     { loc: `${base}/cv`, lastmod: iso(newest), priority: '0.7' },

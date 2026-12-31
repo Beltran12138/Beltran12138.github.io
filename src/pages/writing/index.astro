@@ -9,6 +9,7 @@ const subjects = [...new Set(entries.map(topic))];
 ---
 <Base title="Writing" description="Essays and experiments on language models, evidence, mathematics and history.">
   <h1>Writing</h1>
+  {entries.some(e => e.data.theme === 'letters') && <a class="read" href="/letters">Letters to My Future Self →</a>}
   <div id="tools" hidden>
     <div class="tools" role="group" aria-label="Filter by topic">
       {['All', ...subjects].map(t => <button aria-pressed={t === 'All'}>{t}</button>)}

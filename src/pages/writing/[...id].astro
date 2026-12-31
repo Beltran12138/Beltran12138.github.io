@@ -23,13 +23,14 @@ export async function getStaticPaths() {
 
 const { entry, sibling } = Astro.props;
 const { Content, headings } = await render(entry);
-const toc = headings.filter((h) => h.depth === 2 && h.text.trim().length > 6);
+const toc = headings.filter((h) => h.depth === 2 && (entry.data.lang === 'zh' || h.text.trim().length > 6));
 const related = (await getCollection('writing', ({ data }) => !data.draft))
-  .filter((e) => e.id !== entry.id && e.data.theme === entry.data.theme)
+  .filter((e) => e.id !== entry.id && e.data.lang === entry.data.lang && e.data.theme === entry.data.theme)
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 2);
 const d = entry.data;
 
+const letter = d.theme === 'letters';
 const zh = entry.data.lang === 'zh';
 
 // 抓正文第一张图作为社交卡片图。原创图表比通用卡片好得多 ——
@@ -59,9 +60,11 @@ const fmt = (d: Date) =>
   alternates={sibling ? [{ lang: sibling.data.lang, href: `/writing/${sibling.id}` }] : []}
 >
   <header class="post-head">
-    <a class="kicker" href="/writing">Writing</a>
+    <a class="kicker" href={letter ? '/letters' : '/writing'}>
+      {letter ? (zh ? '写给未来的自己' : 'Letters to My Future Self') : 'Writing'}
+    </a>
     <h1>{d.title}</h1>
-    <State data={d} />
+    {letter ? <time class="ui muted" datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time> : <State data={d} />}
     {d.needsRewrite && (
       <p class="notice ui">The corrections below weaken the main argument. This essay is archived until it is rewritten.</p>
     )}
@@ -94,14 +97,14 @@ const fmt = (d: Date) =>
       {d.originalSource && <p class="ui muted">{d.originalSource}</p>}
       {related.length > 0 && (
         <nav class="next" aria-label="Related essays">
-          <h2>Read next</h2>
+          <h2>{zh ? '继续阅读' : 'Read next'}</h2>
           <ul class="rows">{related.map((e) => <li><PostRow entry={e} summary={false} /></li>)}</ul>
         </nav>
       )}
     </div>
     <aside>
       {toc.length > 2 && (
-        <details class="contents"><summary>In this essay</summary><nav class="toc ui" aria-label="Sections">
+        <details class="contents"><summary>{zh ? '目录' : 'In this essay'}</summary><nav class="toc ui" aria-label="Sections">
           <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
         </nav></details>
       )}

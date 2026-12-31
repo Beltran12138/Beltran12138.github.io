@@ -47,6 +47,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(`- [CV](${base}/cv): Full professional history, education, and contact details.`);
   lines.push(`- [Projects](${base}/projects): Open-source tooling, grouped by theme.`);
   lines.push(`- [Corrections](${base}/corrections): Errors found in published essays.`);
+  lines.push(`- [Letters to My Future Self](${base}/letters): Personal letters in English and Chinese.`);
   lines.push(`- [Writing](${base}/writing): Research notes and long-form analysis.`);
   lines.push('');
 

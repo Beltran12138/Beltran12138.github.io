@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <defs>
+    <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <path d="M0 0V6" stroke="#143d3d" stroke-width="1.5"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#e8dec3" d="M0 0h800v620H0z"/>
+  <circle fill="#c94c2e" cx="550" cy="242" r="144"/>
+  <path fill="#bcbc9b" d="M0 270 65 283 151 307 218 308 322 363 411 338 520 368 607 341 655 343 747 288 800 274V620H0Z"/>
+  <path fill="#759890" d="M0 307 88 322 169 354 254 361 379 416 491 396 573 399 642 376 718 350 800 342V620H0Z"/>
+  <path fill="#3b716a" d="M0 445Q214 428 323 451C557 471 622 346 800 347V620H0Z"/>
+  <path fill="#265554" d="M0 362C213 374 279 493 551 490S699 425 800 431V620H0Z"/>
+  <path fill="url(#lines)" d="M0 362C213 374 279 493 551 490S699 425 800 431V620H0Z"/>
+  <path fill="#153e40" d="M0 560C166 475 344 564 487 524S657 408 800 419V620H0Z"/>
+  <path d="M-6 326C147 332 187 149 96 197S95 358 334 286" fill="none" stroke="#28534b" stroke-width="2.5" stroke-dasharray="8 9"/>
+  <path fill="#fff9e6" d="M204 235 611 186 353 277Z"/>
+  <path fill="#8f8d7f" d="M353 277 611 186 347 337Z"/>
+  <path fill="#184748" d="M347 337 388 282 469 296Z"/>
+  <path fill="#fff9e6" d="M388 282 611 186 498 334Z"/>
+  <path filter="url(#grain)" opacity=".19" style="mix-blend-mode:multiply" d="M0 0h800v620H0z"/>
+</svg>

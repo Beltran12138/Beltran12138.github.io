@@ -5,6 +5,7 @@ export const topics = {
   language: 'Language',
   institutions: 'Ideas & history',
   evidence: 'Evaluation',
+  letters: 'Letters',
 };
 
 export function topic(entry: CollectionEntry<'writing'>) {

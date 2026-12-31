@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { byDate, dateLabel } from '../data/editorial';
+
+const letters = (await getCollection('writing', ({ data }) =>
+  !data.draft && data.theme === 'letters')).sort(byDate);
+const editions = new Map(letters.map(e => [e.id, e]));
+const firstEditions = letters.filter(e =>
+  e.data.lang === 'en' || !editions.has(e.data.translationOf ?? ''));
+---
+<Base title="Letters to My Future Self" description="Personal letters by Bernard Zhao, in English and Chinese.">
+  <a class="kicker" href="/writing">Writing</a>
+  <h1>Letters to My Future Self</h1>
+  <p class="deck" lang="zh-Hans">写给未来的自己</p>
+  <p class="intro">Things I want to remember about how I thought and felt at the time, before I find out how it all turns out.</p>
+  {firstEditions.map(entry => {
+    const other = editions.get(entry.data.translationOf ?? '');
+    return (
+      <section class="letter">
+        {entry.data.cover && <img src={entry.data.cover.src} alt={entry.data.cover.alt} />}
+        <div>
+          <time class="ui muted" datetime={entry.data.pubDate.toISOString()}>{dateLabel(entry.data.pubDate)}</time>
+          <h2><a href={`/writing/${entry.id}`}>{entry.data.title}</a></h2>
+          {other && <a class="translation" lang="zh-Hans" href={`/writing/${other.id}`}>{other.data.title} →</a>}
+        </div>
+      </section>
+    );
+  })}
+</Base>
+<style>
+  .intro {max-width:38rem; margin:1.4rem 0 3rem}
+  .letter {display:flex;gap:2rem;align-items:center;border-top:1px solid var(--rule);padding:2rem 0}
+  img {width:32%;height:auto}
+  h2 {font:480 clamp(1.65rem,3vw,2.4rem)/1.25 var(--serif);margin:.6rem 0 1rem;letter-spacing:-.03em}
+  h2 a {text-decoration:none}
+  h2 a:hover,.translation {color:var(--accent)}
+  @media(max-width:640px){.letter{display:block}img{width:100%;margin-bottom:1rem}}
+</style>
